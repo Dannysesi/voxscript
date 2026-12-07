@@ -1,0 +1,1 @@
+"""VoxScript application package."""

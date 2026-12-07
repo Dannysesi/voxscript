@@ -1,0 +1,23 @@
+services:
+  voxscript-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voxscript-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - WHISPER_MODEL_SIZE=base
+      - WHISPER_DEVICE=cpu
+      - WHISPER_COMPUTE_TYPE=int8
+      - WHISPER_DOWNLOAD_ROOT=/app/storage/models
+      - DATABASE_URL=sqlite:////app/storage/voxscript.db
+      - TEMP_STORAGE_DIR=/app/storage/tmp
+    volumes:
+      - voxscript_storage:/app/storage
+    restart: unless-stopped
+
+volumes:
+  voxscript_storage:
